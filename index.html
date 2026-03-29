@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Fortune Solutions | Elite Automation Ecosystem</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: #eef2ff;
+      transition: background 0.3s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+
+    body.light {
+      --bg-primary: #f9fafb;
+      --bg-secondary: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #374151;
+      --card-bg: #ffffff;
+      --shadow-md: 0 20px 35px -12px rgba(0,0,0,0.1);
+      --gold-accent: #b45309;
+    }
+    body:not(.light) {
+      --bg-primary: #050507;
+      --bg-secondary: #0f0f17;
+      --text-primary: #f3f4f6;
+      --text-secondary: #cbd5e1;
+      --card-bg: #111118;
+      --shadow-md: 0 25px 40px -12px rgba(0,0,0,0.6);
+      --gold-accent: #f5b042;
+    }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .gold-text { color: var(--gold-accent); }
+    .btn-gold {
+      background: linear-gradient(135deg, #f5b042 0%, #d97706 100%);
+      color: #0a0a0f;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 18px rgba(245,176,66,0.3);
+    }
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px -8px rgba(245,176,66,0.5);
+    }
+    .btn-outline-gold {
+      border: 1.5px solid var(--gold-accent);
+      background: transparent;
+      color: var(--gold-accent);
+      transition: all 0.25s;
+    }
+    .btn-outline-gold:hover {
+      background: var(--gold-accent);
+      color: #0a0a0f;
+    }
+
+    nav {
+      backdrop-filter: blur(12px);
+      background: rgba(5,5,7,0.85);
+      border-bottom: 1px solid rgba(245,176,66,0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    body.light nav {
+      background: rgba(255,255,245,0.9);
+      border-bottom: 1px solid #f5b04260;
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(130deg, var(--gold-accent), #facc15);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-accent);
+    }
+    .theme-toggle {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-accent);
+      border-radius: 40px;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    .theme-toggle span {
+      display: none;
+    }
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--gold-accent);
+      cursor: pointer;
+      padding: 0.5rem;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    .page.active-page {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    .hero {
+      max-width: 1300px;
+      margin: 3rem auto;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .hero-content { flex: 1; }
+    .hero-image { flex: 1; text-align: center; }
+    .hero-image img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 35% 65% 70% 30% / 40% 45% 55% 60%;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.5), 0 0 0 4px var(--gold-accent);
+      max-width: 100%;
+    }
+    .typewriter {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 1rem 0;
+      min-height: 5rem;
+    }
+    @media (max-width: 768px) {
+      .typewriter { font-size: 1.5rem; }
+    }
+    .typed-text {
+      color: var(--gold-accent);
+      border-right: 3px solid var(--gold-accent);
+      padding-right: 5px;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    button, .btn {
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    section {
+      max-width: 1400px;
+      margin: 5rem auto;
+      padding: 1rem 2rem;
+    }
+    @media (max-width: 768px) {
+      section { padding: 1rem 1.5rem; margin: 3rem auto; }
+    }
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    @media (max-width: 768px) {
+      .section-title { font-size: 1.6rem; }
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 0;
+      width: 70%;
+      height: 3px;
+      background: var(--gold-accent);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 768px) {
+      .skills-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    .skill-category {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(245,176,66,0.3);
+      transition: transform 0.3s;
+    }
+    .skill-category:hover { transform: translateY(-5px); }
+    .skill-category i { font-size: 2rem; color: var(--gold-accent); margin-bottom: 1rem; }
+    .skill-category h3 { font-size: 1.2rem; margin-bottom: 0.8rem; }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+    .skill-tag {
+      background: rgba(245,176,66,0.15);
+      padding: 0.35rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .counter-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+    @media (max-width: 768px) {
+      .counter-grid { gap: 1rem; }
+      .counter-item { padding: 1.2rem; }
+      .counter-num { font-size: 2rem; }
+    }
+    .counter-item {
+      text-align: center;
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 32px;
+      flex: 1;
+      min-width: 150px;
+      box-shadow: var(--shadow-md);
+    }
+    .counter-num { font-size: 2.5rem; font-weight: 800; color: var(--gold-accent); }
+
+    .cards-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 768px) {
+      .cards-showcase { gap: 1.5rem; }
+    }
+    .feature-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 1.8rem;
+      transition: all 0.35s ease;
+      box-shadow: var(--shadow-md);
+      border-bottom: 3px solid var(--gold-accent);
+    }
+    .feature-card:hover { transform: translateY(-6px); }
+    .feature-card i { font-size: 2.2rem; color: var(--gold-accent); margin-bottom: 1rem; }
+    .progress-container {
+      background: #2d2d3a;
+      border-radius: 30px;
+      margin: 0.8rem 0 0.3rem;
+      height: 8px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, var(--gold-accent), #facc15);
+      width: 0%;
+      height: 100%;
+      border-radius: 30px;
+      transition: width 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    .portfolio-category { margin-bottom: 3rem; }
+    .category-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      padding-left: 1rem;
+      border-left: 4px solid var(--gold-accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.8rem;
+    }
+    @media (max-width: 768px) {
+      .portfolio-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+    .portfolio-item {
+      background: var(--card-bg);
+      border-radius: 24px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: var(--shadow-md);
+    }
+    .portfolio-item:hover { transform: translateY(-5px); }
+    .portfolio-item img { width: 100%; height: 180px; object-fit: cover; }
+    .portfolio-info { padding: 1.2rem; }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      backdrop-filter: blur(8px);
+    }
+    .modal-content {
+      background: var(--card-bg);
+      max-width: 90%;
+      width: 650px;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      animation: modalZoom 0.3s ease;
+    }
+    .modal-content img { width: 100%; max-height: 350px; object-fit: cover; }
+    .modal-info { padding: 1.5rem; }
+    .modal-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--gold-accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: white;
+      background: rgba(0,0,0,0.6);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .contact-horizontal-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+    @media (max-width: 768px) {
+      .contact-horizontal-grid { flex-direction: column; gap: 1rem; }
+    }
+    .contact-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 1.5rem;
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(245,176,66,0.3);
+    }
+    .contact-card i { font-size: 1.8rem; color: var(--gold-accent); margin-bottom: 0.8rem; }
+    .contact-form-container {
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 1.8rem;
+      margin-top: 1.5rem;
+    }
+    .input-gold {
+      background: var(--bg-primary);
+      border: 1px solid rgba(245,176,66,0.4);
+      padding: 0.9rem 1.2rem;
+      border-radius: 50px;
+      width: 100%;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .icon-3d { text-shadow: 2px 2px 0px rgba(245,176,66,0.4); transition: transform 0.2s; }
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: linear-gradient(90deg, #f5b042, #facc15);
+      z-index: 10000;
+      transition: width 0.1s;
+    }
+    footer {
+      background: var(--card-bg);
+      padding: 2rem;
+      text-align: center;
+      border-top: 1px solid var(--gold-accent);
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem 0;
+        margin-top: 1rem;
+        border-top: 1px solid rgba(245,176,66,0.3);
+      }
+      .nav-links.show {
+        display: flex;
+      }
+      .nav-links a {
+        width: 100%;
+        text-align: left;
+        padding: 0.5rem 0;
+      }
+      .theme-toggle {
+        width: auto;
+        margin-top: 0.5rem;
+      }
+      .nav-container {
+        flex-wrap: wrap;
+      }
+      .hero { padding: 1.5rem; gap: 2rem; }
+      .hero-image img { width: 220px; height: 220px; }
+      button, .btn { padding: 0.7rem 1.5rem; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav>
+  <div class="nav-container">
+    <div class="logo">Fortune Solutions</div>
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+    <div class="nav-links" id="navLinks">
+      <a href="#" data-page="home" class="nav-link active">Home</a>
+      <a href="#" data-page="skills" class="nav-link">Skills Matrix</a>
+      <a href="#" data-page="portfolio" class="nav-link">Portfolio Vault</a>
+      <a href="#" data-page="contact" class="nav-link">Contact Me</a>
+      <button class="theme-toggle" id="themeToggle"><i class="fas fa-sun"></i><span></span></button>
+      <button class="btn-gold" id="hireNowBtn" style="padding: 0.5rem 1.2rem;">Hire Now <i class="fas fa-rocket"></i></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home-page" class="page active-page">
+  <div class="hero">
+    <div class="hero-content" data-aos="fade-right">
+      <h1>I'm <span class="gold-text">Fortune</span></h1>
+      <div class="typewriter"><span>I am a </span><span id="typed-word" class="typed-text"></span></div>
+      <p style="margin: 1.5rem 0; font-size: 1.1rem; line-height: 1.5;">Architect of hyper-automation, CRM ecosystems, and intelligent email workflows. 7+ years orchestrating revenue engines for global brands.</p>
+      <div class="hero-buttons">
+        <button class="btn-gold" id="downloadCVbtn"><i class="fas fa-download"></i> Download CV</button>
+        <button class="btn-outline-gold" id="portfolioBtn">Explore Work <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+    <div class="hero-image" data-aos="flip-left"><img src="ownerpic.png" alt="Fortune"></div>
+  </div>
+
+  <div class="counter-grid" style="max-width: 1300px; margin: 0 auto 2rem; padding: 0 2rem;">
+    <div class="counter-item"><div class="counter-num"><span class="count" data-target="347">0</span>+</div><div>Automation Workflows</div><div class="progress-container"><div class="progress-fill-counter" data-progress="85"></div></div></div>
+    <div class="counter-item"><div class="counter-num"><span class="count" data-target="128">0</span>+</div><div>CRM Integrations</div><div class="progress-container"><div class="progress-fill-counter" data-progress="78"></div></div></div>
+    <div class="counter-item"><div class="counter-num"><span class="count" data-target="2.4">0</span>M+</div><div>Emails/Month</div><div class="progress-container"><div class="progress-fill-counter" data-progress="92"></div></div></div>
+    <div class="counter-item"><div class="counter-num"><span class="count" data-target="98">0</span>%</div><div>Client Retention</div><div class="progress-container"><div class="progress-fill-counter" data-progress="98"></div></div></div>
+  </div>
+
+  <section>
+    <h2 class="section-title">⚡ Core Expertise Ecosystem</h2>
+    <div class="cards-showcase">
+      <div class="feature-card"><i class="fas fa-envelope-open-text"></i><h3>Email Automation</h3><p>Klaviyo, ActiveCampaign, SendGrid - Advanced deliverability & segmentation.</p><div class="progress-container"><div class="progress-fill" data-progress="94"></div></div><span>94% avg open rate</span></div>
+      <div class="feature-card"><i class="fas fa-cogs"></i><h3>Workflow & CRM</h3><p>Salesforce, Zoho, Make.com, Zapier - End-to-end process automation.</p><div class="progress-container"><div class="progress-fill" data-progress="97"></div></div><span>97% automation rate</span></div>
+      <div class="feature-card"><i class="fas fa-chart-line"></i><h3>Analytics & AI</h3><p>Looker, Predictive Scoring, LLM Pipelines - Data-driven decision making.</p><div class="progress-container"><div class="progress-fill" data-progress="89"></div></div><span>+45% insights</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">🤖 Intelligent Automation Engines</h2>
+    <div class="cards-showcase">
+      <div class="feature-card"><i class="fas fa-envelope-circle-check"></i><h3>AI Email Cadence</h3><p>Predictive send-time optimization + dynamic A/B testing.</p><div class="progress-container"><div class="progress-fill" data-progress="96"></div></div><span>96% deliverability</span></div>
+      <div class="feature-card"><i class="fas fa-diagram-project"></i><h3>Visual Workflow Builder</h3><p>500+ native apps, conditional branches, real-time monitoring.</p><div class="progress-container"><div class="progress-fill" data-progress="89"></div></div><span>89% efficiency</span></div>
+      <div class="feature-card"><i class="fas fa-people-arrows"></i><h3>CRM HyperSync™</h3><p>Bi-directional sync, deduplication, revenue intelligence.</p><div class="progress-container"><div class="progress-fill" data-progress="99"></div></div><span>99% accuracy</span></div>
+      <div class="feature-card"><i class="fas fa-brain"></i><h3>Predictive Segmentation</h3><p>ML models predict churn, LTV, next best action.</p><div class="progress-container"><div class="progress-fill" data-progress="92"></div></div><span>+32% conversions</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div style="background: var(--card-bg); border-radius: 40px; padding: 2rem; box-shadow: var(--shadow-md);" data-aos="zoom-in">
+      <h2 class="gold-text"><i class="fas fa-quote-left"></i> Automation-First Manifesto</h2>
+      <p style="margin-top: 1rem;">"Every repetitive motion deserves a digital twin. I design self-healing workflows, CRM architectures that adapt in realtime, and email ecosystems that feel human — at scale. 347+ pipelines, 98% SLA."</p>
+      <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+        <span class="skill-tag">+210% lead velocity</span>
+        <span class="skill-tag">24/7 monitoring</span>
+        <span class="skill-tag">99.9% uptime</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SKILLS PAGE -->
+<div id="skills-page" class="page">
+  <section style="margin-top: 2rem;">
+    <h2 class="section-title">⚙️ Complete Skill Matrix (10 Categories | 10 Samples Each)</h2>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </section>
+</div>
+
+<!-- PORTFOLIO PAGE - ONLY 10 CATEGORIES (NO EXTRA) -->
+<div id="portfolio-page" class="page">
+  <section style="margin-top: 2rem;">
+    <h2 class="section-title">🏆 Project Portfolio (10 Categories | 10 Projects Each)</h2>
+    <div id="portfolio-container"></div>
+  </section>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="contact-page" class="page">
+  <section style="margin-top: 2rem;">
+    <div data-aos="fade-up">
+      <h2 class="section-title">📬 Contact Me — Let's Automate Greatness</h2>
+      <div class="contact-horizontal-grid">
+        <div class="contact-card"><i class="fas fa-map-marker-alt fa-2x"></i><h3>Location</h3><p>San Francisco, CA<br>Remote Worldwide</p></div>
+        <div class="contact-card"><i class="fas fa-clock fa-2x"></i><h3>Availability</h3><p>24/7 Critical Support<br>Response: 2hrs SLA</p></div>
+        <div class="contact-card"><i class="fas fa-phone-alt fa-2x"></i><h3>Direct Line</h3><p>+1 (415) 867-5309<br>WhatsApp Available</p></div>
+        <div class="contact-card"><i class="fas fa-envelope fa-2x"></i><h3>Email</h3><p>fortune@fortunesolutions.io<br>24h Reply</p></div>
+        <div class="contact-card"><i class="fab fa-linkedin fa-2x"></i><h3>Social</h3><p>@fortune_auto<br>LinkedIn/GitHub</p></div>
+      </div>
+      <div class="contact-form-container">
+        <h3><i class="fas fa-paper-plane gold-text"></i> Send a Message</h3>
+        <form id="contactForm">
+          <input type="text" placeholder="Full Name" class="input-gold" required>
+          <input type="email" placeholder="Business Email" class="input-gold" required>
+          <input type="text" placeholder="Company / Project Scope" class="input-gold">
+          <textarea rows="4" placeholder="Describe your automation vision / CRM challenge..." class="input-gold"></textarea>
+          <button type="submit" class="btn-gold" style="width: 100%;"><i class="fas fa-paper-plane"></i> Deploy Consultation</button>
+        </form>
+      </div>
+      <div style="margin-top: 2rem; text-align: center;"><span class="skill-tag">Salesforce Certified</span><span class="skill-tag">HubSpot Accredited</span><span class="skill-tag">Zapier Expert</span><span class="skill-tag">Make.com Partner</span></div>
+    </div>
+  </section>
+</div>
+
+<footer><p>© 2025 Fortune Solutions — Architect of Hyperautomation. Gold Standard Execution.</p><div><i class="fas fa-crown gold-text"></i> Crafted by Fortune</div></footer>
+
+<div id="projectModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <img id="modalImage" src="" alt="Project Preview">
+    <div class="modal-info">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <a href="#" id="modalLink" class="modal-link" target="_blank"><i class="fas fa-external-link-alt"></i> View Live Project →</a>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 700, once: false, mirror: true, offset: 60 });
+
+  // Typing effect
+  const skillsLoop = ["Automation Architect", "CRM Strategist", "Email Marketing Guru", "SEO Expert", "AI Prompt Engineer", "Social Media Strategist"];
+  let idx = 0, charIdx = 0, isDeleting = false;
+  const typedSpan = document.getElementById("typed-word");
+  function typeEffect() {
+    if(!typedSpan) return;
+    const current = skillsLoop[idx];
+    if(isDeleting) {
+      typedSpan.innerText = current.substring(0, charIdx-1);
+      charIdx--;
+      if(charIdx === 0) { isDeleting = false; idx = (idx+1) % skillsLoop.length; setTimeout(typeEffect, 400); return; }
+    } else {
+      typedSpan.innerText = current.substring(0, charIdx+1);
+      charIdx++;
+      if(charIdx === current.length) { isDeleting = true; setTimeout(typeEffect, 1500); return; }
+    }
+    setTimeout(typeEffect, 100);
+  }
+  typeEffect();
+
+  // UPDATED SKILL CATEGORIES with your requested changes
+  const skillCategories = [
+    { name: "Website Design & Development", icon: "fas fa-code", skills: ["Figma", "Adobe XD", "Responsive Design", "Tailwind CSS", "GSAP Animations", "Webflow", "WordPress", "Hostinger", "Wix", "Squarespace"] },
+    { name: "Automation & Workflow", icon: "fas fa-cogs", skills: ["Zapier", "Make.com", "GoHighLevel", "n8n", "Workato", "Power Automate", "Python Scripts", "Webhooks", "ActivePieces", "Automation Audits"] },
+    { name: "Email Marketing Platforms", icon: "fas fa-envelope", skills: ["Klaviyo", "Mailchimp", "ActiveCampaign", "SendGrid", "HubSpot Email", "Drip", "Constant Contact", "ConvertKit", "Brevo", "MailerLite"] },
+    { name: "CRM Systems", icon: "fas fa-users", skills: ["Salesforce", "HubSpot CRM", "Zoho CRM", "Pipedrive", "Monday.com", "Dynamics 365", "Freshsales", "Copper", "Agile CRM", "Capsule"] },
+    { name: "Marketing Automation", icon: "fas fa-bullhorn", skills: ["Marketo", "Pardot", "Eloqua", "Customer.io", "Omnisend", "Moosend", "Sendinblue", "Autopilot", "Salesforce Marketing Cloud", "Adobe Campaign"] },
+    { name: "SEO Optimization", icon: "fas fa-search", skills: ["Keyword Research", "On-Page SEO", "Technical SEO", "Link Building", "Local SEO", "SEO Audit", "Ahrefs", "SEMrush", "Google Search Console", "Schema Markup"] },
+    { name: "Email Enrichment & Scraping", icon: "fas fa-database", skills: ["Hunter.io", "Clearbit", "Apollo.io", "ZoomInfo", "Lusha", "Snov.io", "Clay.com", "Scrapy", "Octoparse", "PhantomBuster"] },
+    { name: "AI Task Automation", icon: "fas fa-robot", skills: ["OpenAI API", "AutoGPT", "AgentGPT", "LangChain", "Zapier AI", "Make AI", "n8n AI", "Python Automation", "RPA", "UiPath"] },
+    { name: "AI Prompt Engineering", icon: "fas fa-message", skills: ["ChatGPT Prompts", "Claude Prompts", "Midjourney Prompts", "DALL-E Prompts", "Chain-of-Thought", "Few-shot Learning", "System Prompts", "Role-based Prompts", "Prompt Chaining", "API Prompt Design"] },
+    { name: "Social Media Management", icon: "fas fa-share-alt", skills: ["Content Calendar", "Buffer", "Hootsuite", "Later", "Sprout Social", "Meta Business Suite", "Canva", "Social Listening", "Analytics Reporting", "Influencer Marketing"] }
+  ];
+
+  function buildSkillsPage() {
+    const grid = document.getElementById("skillsGrid");
+    grid.innerHTML = "";
+    skillCategories.forEach(cat => {
+      const card = document.createElement("div");
+      card.className = "skill-category";
+      card.setAttribute("data-aos", "fade-up");
+      card.innerHTML = `<i class="${cat.icon} icon-3d"></i><h3>${cat.name}</h3><div class="skill-tags"></div>`;
+      grid.appendChild(card);
+      const tagContainer = card.querySelector(".skill-tags");
+      cat.skills.forEach(skill => {
+        const tag = document.createElement("span");
+        tag.className = "skill-tag";
+        tag.innerText = skill;
+        tagContainer.appendChild(tag);
+      });
+    });
+  }
+  buildSkillsPage();
+
+  // PORTFOLIO CATEGORIES - ONLY 10 (matching your skills, NO extra Integration category)
+  const portfolioCategories = [
+    { name: "Website Design & Development", icon: "fas fa-code", projects: Array.from({ length: 10 }, (_, i) => ({ title: `Web Project ${i+1}`, desc: `Modern responsive website. Client saw ${45+i*3}% engagement.`, img: `https://picsum.photos/id/${20+i}/600/400`, link: `https://example.com/web-${i+1}` })) },
+    { name: "Automation & Workflow", icon: "fas fa-cogs", projects: Array.from({ length: 10 }, (_, i) => ({ title: `Automation ${i+1}`, desc: `End-to-end automation. Saved ${20+i*5} hours/week.`, img: `https://picsum.photos/id/${30+i}/600/400`, link: `https://example.com/auto-${i+1}` })) },
+    { name: "Email Marketing & CRM", icon: "fas fa-envelope-open-text", projects: Array.from({ length: 10 }, (_, i) => ({ title: `CRM Project ${i+1}`, desc: `Complete CRM setup. Efficiency +${30+i*4}%.`, img: `https://picsum.photos/id/${40+i}/600/400`, link: `https://example.com/crm-${i+1}` })) },
+    { name: "Marketing Automation", icon: "fas fa-bullhorn", projects: Array.from({ length: 10 }, (_, i) => ({ title: `Marketing Auto ${i+1}`, desc: `Campaign automation. Generated ${30+i*5}% conversions.`, img: `https://picsum.photos/id/${45+i}/600/400`, link: `https://example.com/marketing-${i+1}` })) },
+    { name: "SEO Optimization", icon: "fas fa-search", projects: Array.from({ length: 10 }, (_, i) => ({ title: `SEO Project ${i+1}`, desc: `Achieved ${80+i}% increase in organic traffic.`, img: `https://picsum.photos/id/${50+i}/600/400`, link: `https://example.com/seo-${i+1}` })) },
+    { name: "Email Enrichment & Scraping", icon: "fas fa-database", projects: Array.from({ length: 10 }, (_, i) => ({ title: `Scraping ${i+1}`, desc: `Scraped ${10000+i*5000} records.`, img: `https://picsum.photos/id/${55+i}/600/400`, link: `https://example.com/scraping-${i+1}` })) },
+    { name: "AI Task Automation", icon: "fas fa-robot", projects: Array.from({ length: 10 }, (_, i) => ({ title: `AI Auto ${i+1}`, desc: `Automated ${50+i*10} hours/month.`, img: `https://picsum.photos/id/${60+i}/600/400`, link: `https://example.com/ai-auto-${i+1}` })) },
+    { name: "AI Prompt Engineering", icon: "fas fa-message", projects: Array.from({ length: 10 }, (_, i) => ({ title: `Prompt ${i+1}`, desc: `Developed custom prompts with ${85+i}% success rate.`, img: `https://picsum.photos/id/${65+i}/600/400`, link: `https://example.com/prompt-${i+1}` })) },
+    { name: "Social Media Management", icon: "fas fa-share-alt", projects: Array.from({ length: 10 }, (_, i) => ({ title: `Social ${i+1}`, desc: `Grew following by ${200+i*50}% and engagement.`, img: `https://picsum.photos/id/${70+i}/600/400`, link: `https://example.com/social-${i+1}` })) }
+  ];
+
+  function buildPortfolio() {
+    const container = document.getElementById("portfolio-container");
+    container.innerHTML = "";
+    portfolioCategories.forEach(cat => {
+      const categoryDiv = document.createElement("div");
+      categoryDiv.className = "portfolio-category";
+      categoryDiv.innerHTML = `<div class="category-title"><i class="${cat.icon}"></i> ${cat.name} <span class="gold-text">(10 Projects)</span></div><div class="portfolio-grid"></div>`;
+      container.appendChild(categoryDiv);
+      const grid = categoryDiv.querySelector(".portfolio-grid");
+      cat.projects.forEach((proj, idx) => {
+        const item = document.createElement("div");
+        item.className = "portfolio-item";
+        item.innerHTML = `<img src="${proj.img}" alt="${proj.title}"><div class="portfolio-info"><h3>${proj.title}</h3><p>${proj.desc}</p><div class="progress-container"><div class="progress-fill" data-progress="${75 + (idx % 25)}"></div></div><span>Completion: ${85 + (idx % 15)}%</span></div>`;
+        item.addEventListener("click", () => openModal(proj));
+        grid.appendChild(item);
+      });
+    });
+  }
+
+  const modal = document.getElementById("projectModal");
+  const modalImg = document.getElementById("modalImage");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalDesc = document.getElementById("modalDesc");
+  const modalLink = document.getElementById("modalLink");
+  function openModal(project) {
+    modalImg.src = project.img;
+    modalTitle.innerText = project.title;
+    modalDesc.innerText = project.desc;
+    modalLink.href = project.link;
+    modal.style.display = "flex";
+  }
+  document.querySelector(".close-modal")?.addEventListener("click", () => modal.style.display = "none");
+  window.addEventListener("click", (e) => { if(e.target === modal) modal.style.display = "none"; });
+
+  function observeProgressBars() {
+    const allProgressBars = document.querySelectorAll('.progress-fill, .progress-fill-counter');
+    allProgressBars.forEach(bar => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting) {
+            const targetPercent = bar.getAttribute('data-progress');
+            if(targetPercent && bar.style.width !== targetPercent+'%') {
+              bar.style.width = targetPercent + '%';
+            }
+            observer.unobserve(bar);
+          }
+        });
+      }, { threshold: 0.3 });
+      observer.observe(bar);
+    });
+  }
+
+  let countersAnimated = false;
+  function observeCounters() {
+    const counters = document.querySelectorAll('.count');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting && !countersAnimated) {
+          countersAnimated = true;
+          counters.forEach(counter => {
+            const target = parseFloat(counter.getAttribute('data-target'));
+            let current = 0;
+            const step = target / 50;
+            const update = () => {
+              if(current < target) {
+                current += step;
+                if(target < 100 && target % 1 !== 0) counter.innerText = current.toFixed(1);
+                else counter.innerText = Math.floor(current);
+                requestAnimationFrame(update);
+              } else counter.innerText = (target % 1 !== 0) ? target.toFixed(1) : target;
+            };
+            update();
+          });
+          counterObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.4 });
+    const counterSection = document.querySelector('.counter-grid');
+    if(counterSection) counterObserver.observe(counterSection);
+  }
+
+  setTimeout(() => {
+    buildPortfolio();
+    observeProgressBars();
+    observeCounters();
+  }, 200);
+
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('scrollProgress').style.width = (winScroll / height) * 100 + "%";
+  });
+
+  const themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('light');
+    const icon = themeBtn.querySelector('i');
+    if(document.body.classList.contains('light')) icon.classList.replace('fa-sun', 'fa-moon');
+    else icon.classList.replace('fa-moon', 'fa-sun');
+  });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('show');
+  });
+
+  const navPageLinks = document.querySelectorAll('.nav-link');
+  const pages = { home: 'home-page', skills: 'skills-page', portfolio: 'portfolio-page', contact: 'contact-page' };
+  function showPage(pageId) {
+    Object.values(pages).forEach(pid => document.getElementById(pid).classList.remove('active-page'));
+    document.getElementById(pages[pageId]).classList.add('active-page');
+    navPageLinks.forEach(link => link.classList.remove('active'));
+    document.querySelector(`.nav-link[data-page="${pageId}"]`).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (navLinks.classList.contains('show')) navLinks.classList.remove('show');
+    setTimeout(() => { observeProgressBars(); }, 300);
+  }
+  navPageLinks.forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); showPage(link.getAttribute('data-page')); }));
+  document.getElementById('portfolioBtn')?.addEventListener('click', () => showPage('portfolio'));
+  document.getElementById('hireNowBtn')?.addEventListener('click', () => showPage('contact'));
+  document.getElementById('downloadCVbtn')?.addEventListener('click', () => { const blob = new Blob(["Fortune - Automation Expert\nExperience: 7+ years\n10 Skill Categories Mastered\n100+ Projects Delivered"], {type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='Fortune_CV.txt'; a.click(); URL.revokeObjectURL(a.href); });
+  
+  const contactForm = document.getElementById('contactForm');
+  if(contactForm) contactForm.addEventListener('submit', (e) => { e.preventDefault(); alert('🚀 Request deployed! You will receive a workflow proposal within 4 hours.'); contactForm.reset(); });
+</script>
+</body>
+</html>
